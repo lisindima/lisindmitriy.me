@@ -34,7 +34,7 @@ const pathFor = (language: "ru" | "en") => `${routes[language]}${isPrivacy ? "pr
 const absolute = (path: string) => new URL(path, Astro.site).href;
 const email = "me@lisindmitriy.ru";
 const supportHref = `mailto:${email}?subject=JetRhythm`;
-const policyDate = "2026-11-28";
+const policyDate = "2026-12-02";
 const applePrivacy = "https://www.apple.com/legal/privacy/";
 const hostingPrivacy = "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection";
 const [favicon, social] = await Promise.all([
@@ -70,18 +70,19 @@ const copy = isRu
         { src: planRu, title: "План поездки", alt: "Список действий по дням с временем начала и окончания в местном часовом поясе" },
       ],
       privacyTitle: "Расчёты остаются на устройстве",
-      privacyText: "Для JetRhythm не нужен аккаунт. Маршрут, режим сна и данные Apple Health используются для расчёта плана на устройстве. Для прогноза по выбранному месту приложение может обращаться к Apple WeatherKit.",
+      privacyText: "Для JetRhythm не нужен аккаунт. Маршрут, режим сна и данные Apple Health используются для расчёта плана на устройстве. Для прогноза в аэропорту прилёта активной поездки приложение обращается к Apple WeatherKit.",
       privacyLink: "Политика конфиденциальности",
-      privacyDescription: "Как JetRhythm обрабатывает данные поездок и Apple Health, использует WeatherKit и позволяет управлять данными.",
+      privacyDescription: "Как JetRhythm обрабатывает данные поездок и «Здоровья» Apple, синхронизируется с Apple Watch и использует WeatherKit.",
       privacyIntro: "Эта политика описывает, как приложение JetRhythm и его страницы на lisindmitriy.ru обрабатывают данные. Разработчик JetRhythm — Дмитрий Лисин.",
       updatedLabel: "Обновлено",
-      updatedDate: "28 ноября 2026 г.",
+      updatedDate: "2 декабря 2026 г.",
       privacySections: [
         { title: "Поездки и профиль сна", text: "JetRhythm хранит на устройстве маршруты, введённые данные рейсов, профиль сна, рассчитанное расписание, отметки действий и настройки. Приложение работает без аккаунта, сервера разработчика, рекламы и аналитических трекеров." },
         { title: "Данные «Здоровья» Apple", text: "С вашего разрешения JetRhythm читает записи сна и, если они доступны, данные о времени при дневном свете за последние 14 дней. Для построения плана нужна хотя бы одна запись сна за этот период. Если поездка уже началась, JetRhythm также может прочитать данные за 14 дней до первого вылета, чтобы оценить ваш режим до поездки. Приложение обрабатывает записи на устройстве, не изменяет их в «Здоровье» и не передаёт их разработчику или в WeatherKit. Доступ можно отозвать в настройках «Здоровья»." },
         { title: "Напоминания, будильники и виджеты", text: "JetRhythm планирует уведомления и системные будильники на устройстве с разрешения системы. Виджет и эфир активности на экране блокировки используют данные из рассчитанного плана, например вид действия и его время. Исходные записи из «Здоровья» им не передаются." },
-        { title: "Прогноз погоды", text: "При запросе прогноза JetRhythm передаёт Apple WeatherKit координаты выбранного аэропорта или места. В этот запрос не входят данные сна, название поездки или полный маршрут.", link: { href: applePrivacy, label: "Политика конфиденциальности Apple" } },
-        { title: "Хранение и удаление данных", text: "Поездки и рассчитанные планы сохраняются на устройстве, пока вы их не удалите. Чтобы удалить отдельную поездку, откройте её план и выберите «Удалить поездку» в меню. Чтобы удалить локальные данные приложения, удалите JetRhythm с устройства. Записи в «Здоровье» остаются в приложении «Здоровье»." },
+        { title: "Apple Watch", text: "Если JetRhythm установлен на сопряжённых Apple Watch, iPhone передаёт на часы сохранённые поездки, сведения о рейсах, рассчитанный план и отметки по нему через системную связь Apple. Часы хранят локальную копию для просмотра без интернета и отправляют на iPhone ваши отметки о выполненных и пропущенных действиях. Исходные записи «Здоровья» остаются на iPhone." },
+        { title: "Прогноз погоды", text: "Чтобы получить прогноз для экрана «Сегодня», JetRhythm передаёт Apple WeatherKit координаты конечного аэропорта прилёта активной поездки. В запрос не входят текущее местоположение устройства, записи сна, название поездки и полный маршрут.", link: { href: applePrivacy, label: "Политика конфиденциальности Apple" } },
+        { title: "Хранение и удаление данных", text: "Поездки и рассчитанные планы хранятся на iPhone или iPad, пока вы их не удалите. Чтобы удалить отдельную поездку, откройте её план и выберите «Удалить поездку» в меню. Копия на Apple Watch обновится при следующей успешной синхронизации. Чтобы удалить локальные данные JetRhythm с iPhone, iPad или Apple Watch, удалите приложение на соответствующем устройстве. Исходные записи остаются в «Здоровье»." },
         { title: "Сайт и обращения в поддержку", text: "Страницы JetRhythm размещены на GitHub Pages. GitHub сохраняет IP-адреса посетителей для безопасности. Если вы напишете в поддержку, разработчик получит ваш адрес и содержимое письма для ответа на обращение. Для этого не нужно прикладывать записи сна.", link: { href: hostingPrivacy, label: "Как GitHub Pages обрабатывает данные посетителей" } },
       ],
       supportTitle: "Есть вопрос по JetRhythm?",
@@ -122,18 +123,19 @@ const copy = isRu
         { src: planEn, title: "Trip plan", alt: "Activities grouped by day with start and end times in the local time zone" },
       ],
       privacyTitle: "Your plan is calculated on your device",
-      privacyText: "JetRhythm requires no account. Your itinerary, sleep schedule, and Apple Health data are used on your device to build your plan. The app may use Apple WeatherKit for a forecast at a selected location.",
+      privacyText: "JetRhythm requires no account. Your itinerary, sleep schedule, and Apple Health data are used on your device to build your plan. The app uses Apple WeatherKit to get a forecast for the active trip’s arrival airport.",
       privacyLink: "Privacy Policy",
-      privacyDescription: "How JetRhythm handles trip and Apple Health data, uses WeatherKit, and lets you manage your data.",
+      privacyDescription: "How JetRhythm handles trip and Apple Health data, syncs with Apple Watch, and uses WeatherKit.",
       privacyIntro: "This policy describes how the JetRhythm app and its pages on lisindmitriy.ru handle data. JetRhythm is developed by Dmitriy Lisin.",
       updatedLabel: "Last updated",
-      updatedDate: "November 28, 2026",
+      updatedDate: "December 2, 2026",
       privacySections: [
         { title: "Trips and sleep profile", text: "JetRhythm stores your itinerary, flight details, sleep profile, calculated schedule, activity status, and preferences on your device. The app uses no account, developer-operated server, ads, or analytics trackers." },
         { title: "Apple Health data", text: "With your permission, JetRhythm reads sleep records and available time-in-daylight data from the past 14 days. Building a plan requires at least one sleep record from that period. If your trip has already started, JetRhythm may also read data from the 14 days before your first departure to estimate your pre-trip sleep schedule. The app processes these records on your device, leaves the original Health records unchanged, and sends them neither to the developer nor to WeatherKit. You can revoke access in Apple Health settings." },
         { title: "Reminders, alarms, and widgets", text: "JetRhythm schedules notifications and system wake-up alarms on your device with system permission. Widgets and Lock Screen Live Activities use information from your calculated plan, such as the activity and its time. They do not receive the underlying Apple Health records." },
-        { title: "Weather forecasts", text: "When requesting a forecast, JetRhythm sends the selected airport or place coordinates to Apple WeatherKit. The request excludes your sleep data, trip name, and full itinerary.", link: { href: applePrivacy, label: "Apple Privacy Policy" } },
-        { title: "Keeping and deleting data", text: "Trips and calculated plans stay on your device until you delete them. To delete an individual trip, open its plan and select Delete trip from the menu. To remove the app’s local data, delete JetRhythm from your device. Your Apple Health records remain in Health." },
+        { title: "Apple Watch", text: "If JetRhythm is installed on your paired Apple Watch, your iPhone uses Apple’s device-to-device connection to share your saved trips, flight details, calculated plan, and activity status with the watch. The watch keeps a local copy for offline viewing and sends your completion and skip marks back to the iPhone. The underlying Apple Health records stay on the iPhone." },
+        { title: "Weather forecasts", text: "To show a forecast on Today, JetRhythm sends the coordinates of the active trip’s final arrival airport to Apple WeatherKit. The request excludes your device’s current location, sleep records, trip name, and full itinerary.", link: { href: applePrivacy, label: "Apple Privacy Policy" } },
+        { title: "Keeping and deleting data", text: "Trips and calculated plans stay on your iPhone or iPad until you delete them. To delete an individual trip, open its plan and select Delete trip from the menu. The Apple Watch copy updates the next time it syncs successfully. To remove JetRhythm’s local data from your iPhone, iPad, or Apple Watch, delete the app from that device. The original Apple Health records remain in Health." },
         { title: "Website and support", text: "The JetRhythm pages are hosted on GitHub Pages. GitHub logs visitor IP addresses for security. If you email support, the developer receives your email address and message to answer your request. You can contact support without including sleep records.", link: { href: hostingPrivacy, label: "How GitHub Pages handles visitor data" } },
       ],
       supportTitle: "Have a question about JetRhythm?",
