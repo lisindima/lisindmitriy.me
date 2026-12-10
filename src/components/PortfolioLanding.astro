@@ -25,6 +25,7 @@ const isRu = locale === "ru";
 const alternateHref = isRu ? "/en/" : "/";
 const canonicalHref = isRu ? "https://lisindmitriy.ru/" : "https://lisindmitriy.ru/en/";
 const resumeHref = isRu ? "/resume/" : "/en/resume/";
+const garageAppStoreHref = "https://apps.apple.com/app/apple-store/id6817084863";
 const jetRhythmAppStoreHref = "https://apps.apple.com/us/app/jetrhythm/id6840920997";
 
 const copy = isRu
@@ -108,7 +109,10 @@ const projects = isRu
         tags: ["SwiftUI", "Vision", "Core ML"],
         image: garageImage,
         status: null,
-        links: [{ label: copy.website, href: "/garage/", external: false }],
+        links: [
+          { label: copy.website, href: "/garage/", external: false },
+          { label: "App Store", href: garageAppStoreHref, external: true },
+        ],
       },
       {
         eyebrow: "Android Automotive · Geely",
@@ -178,7 +182,10 @@ const projects = isRu
         tags: ["SwiftUI", "Vision", "Core ML"],
         image: garageImage,
         status: null,
-        links: [{ label: copy.website, href: "/garage/en/", external: false }],
+        links: [
+          { label: copy.website, href: "/garage/en/", external: false },
+          { label: "App Store", href: garageAppStoreHref, external: true },
+        ],
       },
       {
         eyebrow: "Android Automotive · Geely",

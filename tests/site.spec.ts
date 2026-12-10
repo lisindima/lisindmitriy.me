@@ -730,6 +730,19 @@ test.describe("known layout regressions", () => {
   });
 });
 
+test("Garage portfolio card links to its website and the App Store in both locales", async ({ page }) => {
+  const storeURL = "https://apps.apple.com/app/apple-store/id6817084863";
+  const garage = page.locator(".project-card").filter({ has: page.getByRole("heading", { name: "Garage", exact: true }) });
+  for (const [portfolio, website, label] of [
+    ["/", "/garage/", "Сайт"],
+    ["/en/", "/garage/en/", "Website"],
+  ]) {
+    await page.goto(portfolio);
+    await expect(garage.getByRole("link", { name: label })).toHaveAttribute("href", website);
+    await expect(garage.getByRole("link", { name: "App Store" })).toHaveAttribute("href", storeURL);
+  }
+});
+
 test("JetRhythm links from the portfolio and switches locale on both pages", async ({ page }) => {
   const storeURL = "https://apps.apple.com/us/app/jetrhythm/id6840920997";
   const project = page.locator(".project-card-jetrhythm");
