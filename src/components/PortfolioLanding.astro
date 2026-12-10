@@ -25,6 +25,7 @@ const isRu = locale === "ru";
 const alternateHref = isRu ? "/en/" : "/";
 const canonicalHref = isRu ? "https://lisindmitriy.ru/" : "https://lisindmitriy.ru/en/";
 const resumeHref = isRu ? "/resume/" : "/en/resume/";
+const jetRhythmAppStoreHref = "https://apps.apple.com/us/app/jetrhythm/id6840920997";
 
 const copy = isRu
   ? {
@@ -123,11 +124,14 @@ const projects = isRu
       {
         eyebrow: "iOS · iPadOS",
         title: "JetRhythm",
-        description: "План сна, дневного света и кофеина для перелётов через часовые пояса. Рассчитывается на устройстве по маршруту и данным из «Здоровья» Apple.",
+        description: "План сна, дневного света и кофеина для перелётов через часовые пояса. Рассчитывается на устройстве по маршруту и привычному режиму сна.",
         tags: ["SwiftUI", "HealthKit", "AlarmKit"],
         image: jetRhythmIcon,
-        status: "В разработке",
-        links: [{ label: copy.website, href: "/jetrhythm/", external: false }],
+        status: null,
+        links: [
+          { label: copy.website, href: "/jetrhythm/", external: false },
+          { label: "App Store", href: jetRhythmAppStoreHref, external: true },
+        ],
       },
       {
         eyebrow: "SwiftUI · iOS · macOS",
@@ -190,11 +194,14 @@ const projects = isRu
       {
         eyebrow: "iOS · iPadOS",
         title: "JetRhythm",
-        description: "A sleep, daylight, and caffeine plan for crossing time zones, calculated on your device from your flights and Apple Health data.",
+        description: "A sleep, daylight, and caffeine plan for crossing time zones, calculated on your device around your flights and usual sleep hours.",
         tags: ["SwiftUI", "HealthKit", "AlarmKit"],
         image: jetRhythmIcon,
-        status: "In development",
-        links: [{ label: copy.website, href: "/jetrhythm/en/", external: false }],
+        status: null,
+        links: [
+          { label: copy.website, href: "/jetrhythm/en/", external: false },
+          { label: "App Store", href: jetRhythmAppStoreHref, external: true },
+        ],
       },
       {
         eyebrow: "SwiftUI · iOS · macOS",

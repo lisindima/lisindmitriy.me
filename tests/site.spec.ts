@@ -731,10 +731,16 @@ test.describe("known layout regressions", () => {
 });
 
 test("JetRhythm links from the portfolio and switches locale on both pages", async ({ page }) => {
-  await page.goto("/");
-  await page.locator(".project-card-jetrhythm").getByRole("link", { name: /Сайт/ }).click();
-  await expect(page).toHaveURL(/\/jetrhythm\/$/, { timeout: 15_000 });
   const storeURL = "https://apps.apple.com/us/app/jetrhythm/id6840920997";
+  const project = page.locator(".project-card-jetrhythm");
+  await page.goto("/en/");
+  await expect(project.getByRole("link", { name: "App Store" })).toHaveAttribute("href", storeURL);
+  await expect(project.getByRole("link", { name: "Website" })).toHaveAttribute("href", "/jetrhythm/en/");
+
+  await page.goto("/");
+  await expect(project.getByRole("link", { name: "App Store" })).toHaveAttribute("href", storeURL);
+  await project.getByRole("link", { name: "Сайт" }).click();
+  await expect(page).toHaveURL(/\/jetrhythm\/$/, { timeout: 15_000 });
   await expect(page.getByRole("link", { name: "Загрузите в App Store" })).toHaveAttribute("href", storeURL);
   await expect(page.locator("#features")).toContainText("Введите время сна и пробуждения вручную");
   const sleepSupport = page.locator("#support details").first();
