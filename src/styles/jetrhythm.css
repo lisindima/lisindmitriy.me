@@ -112,11 +112,20 @@
   text-align: center;
 }
 
-.jet-hero a.jet-button { background: #ffded0; color: #241b29; }
 .jet a.jet-button:hover { background: var(--jet-accent); color: var(--jet-bg); }
-.jet-hero a.jet-button:hover { background: #fff9f3; color: #241b29; }
 .jet-hero a:focus-visible { outline-color: #ffb79b; }
-.jet-status { color: #ead2cc; font-size: .86rem; }
+.jet-store-badge { display: inline-flex; flex: none; border-radius: 8px; }
+.jet-store-badge img { display: block; width: auto; height: 56px; }
+.jet a.jet-preview-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  min-height: 44px;
+  color: #ffded0;
+  font-weight: 750;
+  text-underline-offset: .2em;
+}
+.jet a.jet-preview-link:hover { text-decoration: underline; }
 
 .jet-hero-art {
   display: grid;

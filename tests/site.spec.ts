@@ -734,7 +734,9 @@ test("JetRhythm links from the portfolio and switches locale on both pages", asy
   await page.goto("/");
   await page.locator(".project-card-jetrhythm").getByRole("link", { name: /Сайт/ }).click();
   await expect(page).toHaveURL(/\/jetrhythm\/$/, { timeout: 15_000 });
-  await expect(page.locator("#features")).toContainText("за последние 14 дней");
+  const storeURL = "https://apps.apple.com/us/app/jetrhythm/id6840920997";
+  await expect(page.getByRole("link", { name: "Загрузите в App Store" })).toHaveAttribute("href", storeURL);
+  await expect(page.locator("#features")).toContainText("Введите время сна и пробуждения вручную");
   const sleepSupport = page.locator("#support details").first();
   await sleepSupport.locator("summary").click();
   await expect(sleepSupport.locator("p")).toBeVisible();
@@ -750,6 +752,7 @@ test("JetRhythm links from the portfolio and switches locale on both pages", asy
   await page.getByRole("link", { name: "EN", exact: true }).click();
   await expect(page).toHaveURL(/\/jetrhythm\/en\/$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.getByRole("link", { name: "Download on the App Store" })).toHaveAttribute("href", storeURL);
   await expect(gallery.locator("figcaption")).toHaveText(["Today", "Day overview", "Trip plan"]);
   for (const [index, image] of (await gallery.getByRole("img").all()).entries()) {
     await image.scrollIntoViewIfNeeded();

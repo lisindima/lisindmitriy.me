@@ -34,7 +34,8 @@ const pathFor = (language: "ru" | "en") => `${routes[language]}${isPrivacy ? "pr
 const absolute = (path: string) => new URL(path, Astro.site).href;
 const email = "me@lisindmitriy.ru";
 const supportHref = `mailto:${email}?subject=JetRhythm`;
-const policyDate = "2026-12-02";
+const appStoreHref = "https://apps.apple.com/us/app/jetrhythm/id6840920997";
+const policyDate = "2026-12-10";
 const applePrivacy = "https://www.apple.com/legal/privacy/";
 const hostingPrivacy = "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection";
 const [favicon, social] = await Promise.all([
@@ -45,19 +46,19 @@ const [favicon, social] = await Promise.all([
 const copy = isRu
   ? {
       title: "JetRhythm — план адаптации к новому часовому поясу",
-      description: "JetRhythm составляет план сна и дневного света по маршруту и данным из «Здоровья» Apple. Для iPhone и iPad с iOS или iPadOS 27 и новее.",
+      description: "JetRhythm составляет план сна и дневного света по маршруту и привычному режиму сна. Для iPhone и iPad с iOS или iPadOS 27 и новее.",
       tagline: "Перелёт меняет часовой пояс.",
       accent: "Войдите в новый ритм.",
       platform: "Для iPhone и iPad · iOS и iPadOS 27+",
       lead: "Персональный план сна, дневного света и кофеина поможет подготовиться к перелёту и перестроить режим после прилёта.",
-      status: "В разработке",
+      appStoreLabel: "Загрузите в App Store",
       previewLink: "Посмотреть интерфейс",
       sections: ["Возможности", "Приватность", "Поддержка"],
       back: "На главную",
       skip: "Перейти к содержимому",
       featuresHeading: "От вылета до нового режима",
       features: [
-        { title: "Подключите «Здоровье» Apple", text: "Импортируйте хотя бы одну запись сна за последние 14 дней и подтвердите свой обычный режим сна. Эти данные нужны для расчёта плана." },
+        { title: "Укажите привычный режим сна", text: "Введите время сна и пробуждения вручную или импортируйте недавние записи из «Здоровья» Apple." },
         { title: "Добавьте рейсы", text: "Выберите аэропорты и укажите местные даты и время вылета и прилёта. Можно добавить пересадки или составить план после прибытия." },
         { title: "Следуйте расписанию", text: "План подскажет, когда спать, вставать, выходить на дневной свет, приглушать освещение и делать перерыв в употреблении кофеина. Действия можно отмечать выполненными или пропускать." },
         { title: "Держите план под рукой", text: "Смотрите ближайшее действие в виджете или на экране блокировки. Системные будильники и напоминания можно настроить отдельно." },
@@ -75,10 +76,10 @@ const copy = isRu
       privacyDescription: "Как JetRhythm обрабатывает данные поездок и «Здоровья» Apple, синхронизируется с Apple Watch и использует WeatherKit.",
       privacyIntro: "Эта политика описывает, как приложение JetRhythm и его страницы на lisindmitriy.ru обрабатывают данные. Разработчик JetRhythm — Дмитрий Лисин.",
       updatedLabel: "Обновлено",
-      updatedDate: "2 декабря 2026 г.",
+      updatedDate: "10 декабря 2026 г.",
       privacySections: [
         { title: "Поездки и профиль сна", text: "JetRhythm хранит на устройстве маршруты, введённые данные рейсов, профиль сна, рассчитанное расписание, отметки действий и настройки. Приложение работает без аккаунта, сервера разработчика, рекламы и аналитических трекеров." },
-        { title: "Данные «Здоровья» Apple", text: "С вашего разрешения JetRhythm читает записи сна и, если они доступны, данные о времени при дневном свете за последние 14 дней. Для построения плана нужна хотя бы одна запись сна за этот период. Если поездка уже началась, JetRhythm также может прочитать данные за 14 дней до первого вылета, чтобы оценить ваш режим до поездки. Приложение обрабатывает записи на устройстве, не изменяет их в «Здоровье» и не передаёт их разработчику или в WeatherKit. Доступ можно отозвать в настройках «Здоровья»." },
+        { title: "Данные «Здоровья» Apple", text: "С вашего разрешения JetRhythm читает записи сна и, если они доступны, данные о времени при дневном свете за последние 14 дней. Режим сна для расчёта плана можно указать вручную. Если поездка уже началась, JetRhythm также может прочитать данные за 14 дней до первого вылета, чтобы оценить ваш режим до поездки. Приложение обрабатывает записи на устройстве, не изменяет их в «Здоровье» и не передаёт их разработчику или в WeatherKit. Доступ можно отозвать в настройках «Здоровья»." },
         { title: "Напоминания, будильники и виджеты", text: "JetRhythm планирует уведомления и системные будильники на устройстве с разрешения системы. Виджет и эфир активности на экране блокировки используют данные из рассчитанного плана, например вид действия и его время. Исходные записи из «Здоровья» им не передаются." },
         { title: "Apple Watch", text: "Если JetRhythm установлен на сопряжённых Apple Watch, iPhone передаёт на часы сохранённые поездки, сведения о рейсах, рассчитанный план и отметки по нему через системную связь Apple. Часы хранят локальную копию для просмотра без интернета и отправляют на iPhone ваши отметки о выполненных и пропущенных действиях. Исходные записи «Здоровья» остаются на iPhone." },
         { title: "Прогноз погоды", text: "Чтобы получить прогноз для экрана «Сегодня», JetRhythm передаёт Apple WeatherKit координаты конечного аэропорта прилёта активной поездки. В запрос не входят текущее местоположение устройства, записи сна, название поездки и полный маршрут.", link: { href: applePrivacy, label: "Политика конфиденциальности Apple" } },
@@ -89,8 +90,8 @@ const copy = isRu
       supportText: "Напишите разработчику, если нужна помощь с приложением или есть вопрос о данных и приватности.",
       emailLabel: "Написать письмо",
       faq: [
-        { title: "Что делать, если JetRhythm не находит записи сна?", text: "Откройте «Здоровье» → «Сон» → «Добавить данные» и внесите запись за последние 14 дней. Если запись уже есть, проверьте, разрешён ли JetRhythm доступ к данным сна, и повторите импорт." },
-        { title: "Что работает без интернета?", text: "Поиск аэропортов, расчёт плана и время восхода и заката доступны офлайн. Для расчёта нужна запись сна, доступная на устройстве. Для прогноза Apple Weather нужно подключение к интернету." },
+        { title: "Что делать, если JetRhythm не находит записи сна?", text: "Укажите привычное время сна и пробуждения вручную. Если вы хотите воспользоваться импортом, добавьте запись за последние 14 дней в «Здоровье» → «Сон» → «Добавить данные». Если запись уже есть, проверьте, разрешён ли JetRhythm доступ к данным сна, и повторите импорт." },
+        { title: "Что работает без интернета?", text: "Поиск аэропортов, расчёт плана и время восхода и заката доступны офлайн. Для прогноза Apple Weather нужно подключение к интернету." },
         { title: "Когда приложение запрашивает разрешение на уведомления?", text: "После создания первой поездки JetRhythm запрашивает разрешения на напоминания и системные будильники. Их можно отключить в разделе «Будильники и напоминания»." },
       ],
       guidance: "JetRhythm помогает планировать режим в поездке. Рекомендации по режиму сна и освещению предназначены для общего самочувствия.",
@@ -98,19 +99,19 @@ const copy = isRu
     }
   : {
       title: "JetRhythm — a jet lag plan for your next flight",
-      description: "JetRhythm builds a sleep and daylight schedule using your itinerary and Apple Health data. For iPhone and iPad with iOS or iPadOS 27 or later.",
+      description: "JetRhythm builds a sleep and daylight schedule around your itinerary and usual sleep hours. For iPhone and iPad with iOS or iPadOS 27 or later.",
       tagline: "New time zone.",
       accent: "Find your rhythm.",
       platform: "For iPhone and iPad · iOS and iPadOS 27+",
       lead: "Get a personalized plan for sleep, daylight, and caffeine, so you can prepare before takeoff and settle in after landing.",
-      status: "In development",
+      appStoreLabel: "Download on the App Store",
       previewLink: "Preview the app",
       sections: ["Features", "Privacy", "Support"],
       back: "Back to portfolio",
       skip: "Skip to content",
       featuresHeading: "From takeoff to a new routine",
       features: [
-        { title: "Connect Apple Health", text: "Import at least one sleep record from the past 14 days and confirm your usual sleep schedule. JetRhythm needs this information to build your plan." },
+        { title: "Set your usual sleep hours", text: "Enter your usual bedtime and wake time or import recent sleep records from Apple Health." },
         { title: "Add your flights", text: "Choose your airports and enter local departure and arrival dates and times. Add connecting flights or create a plan after you land." },
         { title: "Follow the schedule", text: "See when to sleep, wake up, get daylight, dim the lights, and pause caffeine. Mark activities complete or skip them." },
         { title: "Keep your plan in view", text: "See the next activity in a widget or in a Live Activity on your Lock Screen. Set system wake-up alarms and reminders separately." },
@@ -128,10 +129,10 @@ const copy = isRu
       privacyDescription: "How JetRhythm handles trip and Apple Health data, syncs with Apple Watch, and uses WeatherKit.",
       privacyIntro: "This policy describes how the JetRhythm app and its pages on lisindmitriy.ru handle data. JetRhythm is developed by Dmitriy Lisin.",
       updatedLabel: "Last updated",
-      updatedDate: "December 2, 2026",
+      updatedDate: "December 10, 2026",
       privacySections: [
         { title: "Trips and sleep profile", text: "JetRhythm stores your itinerary, flight details, sleep profile, calculated schedule, activity status, and preferences on your device. The app uses no account, developer-operated server, ads, or analytics trackers." },
-        { title: "Apple Health data", text: "With your permission, JetRhythm reads sleep records and available time-in-daylight data from the past 14 days. Building a plan requires at least one sleep record from that period. If your trip has already started, JetRhythm may also read data from the 14 days before your first departure to estimate your pre-trip sleep schedule. The app processes these records on your device, leaves the original Health records unchanged, and sends them neither to the developer nor to WeatherKit. You can revoke access in Apple Health settings." },
+        { title: "Apple Health data", text: "With your permission, JetRhythm reads sleep records and available time-in-daylight data from the past 14 days. You can enter your usual sleep hours manually to build a plan. If your trip has already started, JetRhythm may also read data from the 14 days before your first departure to estimate your pre-trip sleep schedule. The app processes these records on your device, leaves the original Health records unchanged, and sends them neither to the developer nor to WeatherKit. You can revoke access in Apple Health settings." },
         { title: "Reminders, alarms, and widgets", text: "JetRhythm schedules notifications and system wake-up alarms on your device with system permission. Widgets and Lock Screen Live Activities use information from your calculated plan, such as the activity and its time. They do not receive the underlying Apple Health records." },
         { title: "Apple Watch", text: "If JetRhythm is installed on your paired Apple Watch, your iPhone uses Apple’s device-to-device connection to share your saved trips, flight details, calculated plan, and activity status with the watch. The watch keeps a local copy for offline viewing and sends your completion and skip marks back to the iPhone. The underlying Apple Health records stay on the iPhone." },
         { title: "Weather forecasts", text: "To show a forecast on Today, JetRhythm sends the coordinates of the active trip’s final arrival airport to Apple WeatherKit. The request excludes your device’s current location, sleep records, trip name, and full itinerary.", link: { href: applePrivacy, label: "Apple Privacy Policy" } },
@@ -142,8 +143,8 @@ const copy = isRu
       supportText: "Email the developer for help with the app or questions about your data and privacy.",
       emailLabel: "Email support",
       faq: [
-        { title: "What if Health has no sleep records?", text: "In Health, open Sleep, select Add Data, and add a record from the past 14 days. If you already have a record, check JetRhythm’s permission to read sleep data and try importing it again." },
-        { title: "What works offline?", text: "Airport search, plan calculation, and local sunrise and sunset times work offline. Planning requires a sleep record available on your device. Apple Weather forecasts require an internet connection." },
+        { title: "What if Health has no sleep records?", text: "Enter your usual bedtime and wake time manually. If you prefer to import sleep data, add a record from the past 14 days in Health → Sleep → Add Data. If you already have a record, check JetRhythm’s permission to read sleep data and try importing it again." },
+        { title: "What works offline?", text: "Airport search, plan calculation, and local sunrise and sunset times work offline. Apple Weather forecasts require an internet connection." },
         { title: "When does JetRhythm request notification permission?", text: "After you create your first trip, JetRhythm requests permission for reminders and system wake-up alarms. You can turn them off in Alarms and reminders." },
       ],
       guidance: "JetRhythm helps you plan your routine while traveling. Its sleep and light suggestions are for general wellness.",
@@ -220,8 +221,15 @@ const anchors = ["features", "privacy", "support"];
               </h1>
               <p class="jet-lead">{copy.lead}</p>
               <div class="jet-actions">
-                <a class="jet-button" href="#interface">{copy.previewLink} <span aria-hidden="true">↓</span></a>
-                <span class="jet-status">{copy.status}</span>
+                <a class="jet-store-badge" href={appStoreHref}>
+                  <img
+                    src={`/garage/app-store/download-${isRu ? "ru-ru" : "en-us"}.svg`}
+                    alt={copy.appStoreLabel}
+                    width="120"
+                    height="40"
+                  />
+                </a>
+                <a class="jet-preview-link" href="#interface">{copy.previewLink} <span aria-hidden="true">↓</span></a>
               </div>
             </div>
             <div class="jet-hero-art">
