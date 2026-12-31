@@ -8,6 +8,7 @@ import { siteContentTransition } from "../lib/siteTransitions";
 import SiteHeader from "./SiteHeader.astro";
 import SeoHead from "./SeoHead.astro";
 
+import roomFilm from "../assets/room36-sola.webp";
 import favicon from "../assets/favicon.png";
 import netliphyImage from "../assets/Netliphy.png";
 import otpHubImage from "../assets/OTPHubMac.png";
@@ -138,6 +139,17 @@ const projects = isRu
         ],
       },
       {
+        eyebrow: "iOS · Фотография",
+        title: "Room 36",
+        description: "Фотолаборатория для iPhone. Выберите плёнку, настройте увеличитель и проявите собственный снимок под красным светом.",
+        tags: ["RealityKit", "Metal", "Core Image"],
+        image: roomFilm,
+        status: "В разработке",
+        links: [
+          { label: copy.website, href: "/room36/", external: false },
+        ],
+      },
+      {
         eyebrow: "SwiftUI · iOS · macOS",
         title: "Netliphy",
         description: "Управление сайтами на Netlify с iPhone, iPad и Mac в нативном интерфейсе для платформ Apple.",
@@ -208,6 +220,17 @@ const projects = isRu
         links: [
           { label: copy.website, href: "/jetrhythm/en/", external: false },
           { label: "App Store", href: jetRhythmAppStoreHref, external: true },
+        ],
+      },
+      {
+        eyebrow: "iOS · Photography",
+        title: "Room 36",
+        description: "A darkroom for iPhone. Choose a film, set the enlarger and develop your own photograph under the safelight.",
+        tags: ["RealityKit", "Metal", "Core Image"],
+        image: roomFilm,
+        status: "In development",
+        links: [
+          { label: copy.website, href: "/room36/en/", external: false },
         ],
       },
       {
@@ -362,6 +385,7 @@ const schema = {
                 {
                   featured: index === 0,
                   "project-card-geely": project.title === "Geely Diagnostics",
+                  "project-card-room36": project.title === "Room 36",
                   "project-card-jetrhythm": project.title === "JetRhythm",
                 },
               ]}

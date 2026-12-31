@@ -916,3 +916,12 @@ h1 {
     }
   }
 }
+
+.project-card-room36 .project-media {
+  background: radial-gradient(ellipse at 60% 55%, #72251a, #171213 75%);
+}
+
+.project-card-room36 .project-media img {
+  object-fit: contain;
+  filter: drop-shadow(0 20px 14px #0006);
+}

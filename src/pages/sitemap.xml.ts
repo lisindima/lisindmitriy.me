@@ -13,6 +13,8 @@ const pairs = [
   { ru: "/garage/terms/", en: "/garage/en/terms/" },
   { ru: "/jetrhythm/", en: "/jetrhythm/en/" },
   { ru: "/jetrhythm/privacy/", en: "/jetrhythm/en/privacy/" },
+  { ru: "/room36/", en: "/room36/en/" },
+  { ru: "/room36/privacy/", en: "/room36/en/privacy/" },
 ] as const;
 
 const escapeXml = (value: string) =>
