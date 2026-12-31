@@ -1,0 +1,173 @@
+---
+import { getImage } from "astro:assets";
+import { ClientRouter } from "astro:transitions";
+import SiteHeader from "./SiteHeader.astro";
+import SeoHead from "./SeoHead.astro";
+import AppPageContent from "./AppPageContent.astro";
+import icon from "../assets/room36-icon.webp";
+import sola from "../assets/room36-sola.webp";
+import "../styles/typography.css";
+import "../styles/site-ui.css";
+import "../styles/room36.css";
+
+interface Props {
+  locale: "ru" | "en";
+  page: "index" | "privacy";
+  filmFirst?: boolean;
+}
+
+const { locale, page, filmFirst = false } = Astro.props;
+const ru = locale === "ru";
+const policy = page === "privacy";
+const t = (a: string, b: string) => ru ? a : b;
+const base = t("/room36/", "/room36/en/");
+const home = filmFirst ? t("/room36/film/", "/room36/film-en/") : base;
+const route = (lang: string) => (lang === "ru" ? "/room36/" : "/room36/en/") + (policy ? "privacy/" : "");
+const url = (lang: string) => new URL(route(lang), Astro.site).href;
+const media = "/room36/media/";
+const email = "me@lisindmitriy.ru";
+const privacy = t("Конфиденциальность", "Privacy");
+const title = policy ? privacy + " · Room 36" : t("Room 36 — фотолаборатория для iPhone", "Room 36 — A darkroom for iPhone");
+const intro = t("Выберите плёнку, настройте свет и проявите свой снимок в виртуальной фотолаборатории.", "Choose a film, set the light and develop your own photograph in a virtual darkroom.");
+const description = policy ? t("Как Room 36 работает с фотографиями на iPhone.", "How Room 36 handles your photos on iPhone.") : intro;
+const favicon = await getImage({src: icon, width: 64, format: "png"});
+const lab = t("Лаборатория", "Darkroom");
+const film = t("Плёнки", "Films");
+const process = t("Процесс", "Process");
+const support = t("Поддержка", "Support");
+const nav = [{label: film, href: "#film"}, {label: lab, href: "#lab"}];
+if (!filmFirst) nav.reverse();
+const stocks = [
+  ["Sola", "200", "#ffc33e", t("Тёплый свет, мягкие тени и золотистые оттенки кожи.", "Warm light, soft shadows and golden skin tones.")],
+  ["Tide", "100", "#93e2cc", t("Чистый синий, прохладная зелень и мелкое зерно.", "Clear blues, cool greens and fine grain.")],
+  ["Neon", "800", "#d93384", t("Бирюзовые тени, красные огни и заметное зерно.", "Teal shadows, red lights and pronounced grain.")],
+  ["Argent", "125", "#c5c4c0", t("Мягкие переходы серого и детали в полутенях.", "Soft greys with detail in the midtones.")],
+  ["Noir", "1600", "#414249", t("Глубокий чёрный, резкий контраст и крупное зерно.", "Deep blacks, high contrast and coarse grain.")],
+];
+const scenes = [
+  ["entry", t("Красная комната", "The darkroom")],
+  ["baths", t("Стол с реагентами", "Chemical baths")],
+  ["sink", t("Промывка", "Wash station")],
+];
+const steps = [
+  ["edit", t("Экспозиция", "Exposure"), t("Выберите фотографию из медиатеки. Под увеличителем можно осветлить лицо или затемнить небо.", "Pick a photo from your library. Dodge a face or burn in the sky under the enlarger.")],
+  ["bath", t("Проявка", "Development"), t("Опустите бумагу в раствор. Изображение проступит только на мокрой части листа. Дольше держите — темнее отпечаток.", "Dip the paper in developer. The image emerges where the sheet gets wet. Leave it longer for a darker print.")],
+  ["print", t("Отпечаток", "The print"), t("Перенесите лист в фиксаж, промойте и высушите. Сохраните негатив в альбом, чтобы напечатать другую версию.", "Move the sheet to the fixer, wash and hang it to dry. Keep the negative in your album to make another print.")],
+];
+const notice = [
+  [t("Доступ к фото", "Photo access"), t("В системном окне «Фото» вы выбираете снимки для печати. Для сохранения результата в медиатеку iOS может запросить разрешение на добавление фотографий.", "You select images in the system photo picker. iOS may ask for permission to add a print to your photo library.")],
+  [t("Хранение на устройстве", "On-device storage"), t("Room 36 обрабатывает фотографии на iPhone. Черновики, рецепты и альбом могут содержать исходные снимки и дополнительные кадры. При удалении отпечатка из альбома Room 36 удаляется и связанная с ним копия негатива. Оригинал в «Фото» остаётся.", "Room 36 processes photographs on your iPhone. Drafts, recipes and the album can contain originals and extra exposures. Removing an album print also removes its associated negative copy. The original in Photos stays in place.")],
+  [t("Экспорт", "Sharing"), t("При экспорте вы выбираете приложение или получателя. Сохранённые в других приложениях копии управляются отдельно.", "You choose where to send an export. Copies stored in other apps are managed separately.")],
+];
+---
+<!doctype html>
+<html class="site-app-page" lang={locale} transition:name="site-root" transition:animate="none">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <SeoHead title={title} description={description} locale={locale} canonical={url(locale)}
+      image={media + "entry.webp"} noindex={filmFirst}
+      alternates={["ru", "en", "x-default"].map(hreflang => ({hreflang, href: url(hreflang === "en" ? "en" : "ru")}))} />
+    <link rel="icon" type="image/png" href={favicon.src} />
+    <meta name="theme-color" content={filmFirst ? "#f2eee4" : "#101113"} />
+    <ClientRouter fallback="animate" />
+  </head>
+  <body class:list={["r36", {"r-paper": filmFirst}]}>
+    <a class="skip-link" href="#main-content">{t("К содержимому", "Skip to content")}</a>
+    <SiteHeader locale={locale} appHeader brandLabel="Room 36" brandIcon={icon} brandHref={home}
+      backHref={policy ? base : t("/", "/en/")} backLabel={policy ? "Room 36" : t("На главную", "Home")}
+      alternateHref={filmFirst ? t("/room36/film-en/", "/room36/film/") : route(ru ? "en" : "ru")}
+      languageLabel={t("EN","RU")} navAria={t("Навигация Room 36","Room 36 navigation")}
+      navItems={[...nav, {label: process, href: "#process"}, {label: support, href: "#support"}].map(item => ({...item, href: (policy ? base : "") + item.href}))} />
+    <AppPageContent transitionName="room36-main" mainClass="r-main">
+      {policy ? (
+        <article class="r-policy r-shell">
+          <h1>{privacy}</h1>
+          {notice.map(([name, text]) => <section><h2>{name}</h2><p>{text}</p></section>)}
+        </article>
+      ) : (
+        <>
+          {(filmFirst ? ["film","lab"] : ["lab","film"]).map((id,i) => {
+            const dark = id === "lab";
+            return (
+              <section id={id} class:list={["r-stage",{"r-first": !i}]} aria-label={dark ? lab : film}>
+                {dark && <div class="r-photos">{scenes.map(([name],j) =>
+                  <img alt="" src={media+name+".webp"} hidden={j>0} width="1440" height="1080" fetchpriority={!i && !j ? "high" : "auto"} />
+                )}</div>}
+                <div class="r-shell r-grid">
+                  <div class="r-copy">
+                    {!i ? <>
+                      <p class="r-meta"><i></i>{t("В разработке","In development")} &nbsp; / &nbsp; iPhone</p>
+                      <h1><img src={media+(dark ? "logo-light.webp" : "logo-dark.webp")} alt="Room 36" /></h1>
+                      <p class="r-intro">{intro}</p>
+                      <a class="r-action" href={dark ? "#film" : "#lab"}>{dark ? t("Выбрать плёнку","Choose film") : t("Войти в лабораторию","Enter the darkroom")}<span aria-hidden="true">↓</span></a>
+                    </> : <>
+                      <p class="r-meta"><i></i>{dark ? lab : t("Плёнка 35 мм","35 mm film")}</p>
+                      <h2>{dark ? t("Под красным светом","Under the safelight") : t("Пять характеров плёнки","Five film stocks")}</h2>
+                      <p class="r-intro">{dark ? t("Включите увеличитель, возьмите щипцы и разложите бумагу. Здесь каждый отпечаток проходит через ваши руки.", "Switch on the enlarger, pick up the tongs and lay out the paper. Each print passes through your hands.") : t("Один кадр можно напечатать по-разному. Начните с тёплой Sola или попробуйте контрастную чёрно-белую Noir.", "One photograph can yield very different prints. Start with warm Sola or try high-contrast monochrome Noir.")}</p>
+                    </>}
+                  </div>
+                  {!dark && <div class="r-stock">
+                    <button class="r-product" aria-haspopup="dialog" aria-label={t("Покрутить коробку в 3D","Rotate the box in 3D")}>{stocks.map(([name,iso],j) =>
+                      <img hidden={j>0} src={j ? media+name+".webp" : sola.src} alt={name+" "+iso} width="1350" height="1080" />
+                    )}
+                      <span class="r-spin"><svg width="26" height="24" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 17C6 17 2 15 2 12s4-5 11-5 11 2 11 5q0 3-6 4M8 13l4 4-4 4"/></svg>3D</span>
+                    </button>
+                    <div class="r-selector" role="group" aria-label={film}>
+                      {stocks.map(([name,iso,color],j) =>
+                        <button data-stock={name} aria-pressed={j===0 ? "true":"false"} aria-label={name+" "+iso}><i style={{background:color}}></i>{name}</button>
+                      )}
+                    </div>
+                    <div aria-live="polite">{stocks.map(([name,iso,,note],j) => <p hidden={j>0}><b>{name} {iso}</b> {note}</p>)}</div>
+                  </div>}
+                  {dark && <div class="r-scenes">
+                    <div aria-live="polite">{scenes.map(([,text],j) =>
+                      <p hidden={j>0}><b>0{j+1}</b> / 03 <span>{text}</span></p>)}</div>
+                    <div>{[-1,1].map(n => <button data-dir={n} aria-label={n===1 ? t("Следующий вид","Next view") : t("Предыдущий вид","Previous view")}>{n===1?"→":"←"}</button>)}</div>
+                  </div>}
+                </div>
+                <div class="r-perf" aria-hidden="true"></div>
+              </section>
+            );
+          })}
+          <dialog class="r-viewer" aria-labelledby="box-name">
+            <form method="dialog"><button aria-label={t("Закрыть","Close")}>×</button></form>
+            <h2 id="box-name"></h2>
+            <div class="r-turntable">
+              <div class="r-carton" aria-hidden="true">
+                {["front","back","top","bottom","lid","lid"].map(face => <div data-face={face}></div>)}
+              </div>
+            </div>
+            <p>{t("Вращайте коробку пальцем или стрелками","Drag to rotate, or use the arrow keys")}</p>
+            <div class="r-turns">
+              <button data-turn="-90" aria-label={t("Повернуть влево","Turn left")}>←</button>
+              <button data-turn="90" aria-label={t("Повернуть вправо","Turn right")}>→</button>
+            </div>
+          </dialog>
+          <section id="process" class="r-shell r-steps">
+            <h2>{t("От негатива до отпечатка", "From negative to print")}</h2>
+            <p class="r-intro">{t("С гидом вы настраиваете снимок, а лаборатория сама переносит бумагу между кюветами. Вручную вы решаете, когда достать лист.", "In guided mode, adjust the image and watch the lab move the paper between trays. In manual mode, you decide when to lift it out.")}</p>
+            <div class="r-frames">
+              {steps.map(([src,heading,text],i) =>
+                <article>
+                  <img loading="lazy" src={media+src+".webp"} alt={heading+" · Room 36"} />
+                  <h3><span>0{i+1}</span> {heading}</h3>
+                  <p>{text}</p>
+                </article>)}
+            </div>
+          </section>
+        </>
+      )}
+      <footer id="support" class="r-shell">
+        <h2>{support}</h2>
+        <a href={"mailto:"+email+"?subject=Room%2036"}>{email}</a>
+        <a href={policy ? base : base+"privacy/"}>{policy ? "Room 36" : privacy}</a>
+      </footer>
+    </AppPageContent>
+    <script>
+      import { setupRoom } from "../lib/room36";
+      document.addEventListener("astro:page-load", setupRoom);
+    </script>
+  </body>
+</html>

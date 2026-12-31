@@ -1,0 +1,9 @@
+---
+import Room36Page from "../../components/Room36Page.astro";
+
+// Only expose alternate compositions in the local design preview.
+export function getStaticPaths() {
+  return import.meta.env.DEV ? ["film", "film-en"].map(edition => ({ params: { edition } })) : [];
+}
+---
+<Room36Page locale={Astro.params.edition === "film" ? "ru" : "en"} page="index" filmFirst />
