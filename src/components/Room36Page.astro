@@ -6,6 +6,10 @@ import SeoHead from "./SeoHead.astro";
 import AppPageContent from "./AppPageContent.astro";
 import icon from "../assets/room36-icon.webp";
 import sola from "../assets/room36-sola.webp";
+import tide from "../assets/room36-tide.webp";
+import neon from "../assets/room36-neon.webp";
+import argent from "../assets/room36-argent.webp";
+import noir from "../assets/room36-noir.webp";
 import "../styles/typography.css";
 import "../styles/site-ui.css";
 import "../styles/room36.css";
@@ -35,12 +39,12 @@ const process = t("Процесс", "Process");
 const support = t("Поддержка", "Support");
 const nav = [{label: lab, href: "#lab"}, {label: film, href: "#film"}];
 const stocks = [
-  ["Sola", "200", "#ffc33e", t("Тёплый свет, мягкие тени и золотистые оттенки кожи.", "Warm light, soft shadows and golden skin tones.")],
-  ["Tide", "100", "#93e2cc", t("Чистый синий, прохладная зелень и мелкое зерно.", "Clear blues, cool greens and fine grain.")],
-  ["Neon", "800", "#d93384", t("Бирюзовые тени, красные огни и заметное зерно.", "Teal shadows, red lights and pronounced grain.")],
-  ["Argent", "125", "#c5c4c0", t("Мягкие переходы серого и детали в полутенях.", "Soft greys with detail in the midtones.")],
-  ["Noir", "1600", "#414249", t("Глубокий чёрный, резкий контраст и крупное зерно.", "Deep blacks, high contrast and coarse grain.")],
-];
+  ["Sola", "200", "#ffc33e", t("Тёплый свет, мягкие тени и золотистые оттенки кожи.", "Warm light, soft shadows and golden skin tones."), sola],
+  ["Tide", "100", "#93e2cc", t("Чистый синий, прохладная зелень и мелкое зерно.", "Clear blues, cool greens and fine grain."), tide],
+  ["Neon", "800", "#d93384", t("Бирюзовые тени, красные огни и заметное зерно.", "Teal shadows, red lights and pronounced grain."), neon],
+  ["Argent", "125", "#c5c4c0", t("Мягкие переходы серого и детали в полутенях.", "Soft greys with detail in the midtones."), argent],
+  ["Noir", "1600", "#414249", t("Глубокий чёрный, резкий контраст и крупное зерно.", "Deep blacks, high contrast and coarse grain."), noir],
+] as const;
 const scenes = [
   ["entry", t("Красная комната", "The darkroom")],
   ["baths", t("Стол с реагентами", "Chemical baths")],
@@ -114,8 +118,8 @@ const notice = [
                 <p class="r-intro">{t("Один кадр можно напечатать по-разному. Начните с тёплой Sola или попробуйте контрастную чёрно-белую Noir.", "One photograph can yield very different prints. Start with warm Sola or try high-contrast monochrome Noir.")}</p>
               </div>
               <div class="r-stock">
-                <button class="r-product" aria-haspopup="dialog" aria-label={t("Покрутить коробку в 3D","Rotate the box in 3D")}>{stocks.map(([name,iso],j) =>
-                  <img hidden={j>0} src={j ? media+name+".webp" : sola.src} alt={name+" "+iso} width="1350" height="1080" />
+                <button class="r-product" aria-haspopup="dialog" aria-label={t("Покрутить коробку в 3D","Rotate the box in 3D")}>{stocks.map(([name,iso,,,image],j) =>
+                  <img hidden={j>0} src={image.src} alt={name+" "+iso} width="1350" height="1080" />
                 )}
                   <span class="r-spin"><svg width="26" height="24" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 17C6 17 2 15 2 12s4-5 11-5 11 2 11 5q0 3-6 4M8 13l4 4-4 4"/></svg>3D</span>
                 </button>
