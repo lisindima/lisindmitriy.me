@@ -21,6 +21,10 @@ const publicRoutes = [
   "/jetrhythm/en/",
   "/jetrhythm/privacy/",
   "/jetrhythm/en/privacy/",
+  "/room36/",
+  "/room36/en/",
+  "/room36/privacy/",
+  "/room36/en/privacy/",
 ];
 
 const representativePages = [
@@ -28,6 +32,7 @@ const representativePages = [
   { name: "resume", path: "/resume/" },
   { name: "garage", path: "/garage/" },
   { name: "jetrhythm", path: "/jetrhythm/" },
+  { name: "room36", path: "/room36/" },
   { name: "archive", path: "/otphub/" },
 ];
 
@@ -580,9 +585,9 @@ test.describe("known layout regressions", () => {
     await settle(page);
 
     const cards = page.locator(".project-card:not(.project-card-jetrhythm)");
-    await expect(cards).toHaveCount(5);
+    await expect(cards).toHaveCount(6);
 
-    for (let index = 0; index < 5; index += 1) {
+    for (let index = 0; index < 6; index += 1) {
       const card = cards.nth(index);
       const media = card.locator(".project-media");
       const image = media.locator("img");
@@ -622,7 +627,8 @@ test.describe("known layout regressions", () => {
       expect(Math.abs(geometry.image.top - geometry.media.top)).toBeLessThanOrEqual(1);
       expect(Math.abs(geometry.image.width - geometry.media.width)).toBeLessThanOrEqual(1);
       expect(Math.abs(geometry.image.height - geometry.media.height)).toBeLessThanOrEqual(1);
-      expect(geometry.objectFit).toBe(index === 1 ? "contain" : "cover");
+      const contained = await card.evaluate(el => el.matches(".project-card-geely, .project-card-room36"));
+      expect(geometry.objectFit).toBe(contained ? "contain" : "cover");
       expect(["50% 50%", "center"]).toContain(geometry.objectPosition);
       expect(geometry.position).toBe("absolute");
 
@@ -712,9 +718,10 @@ test.describe("known layout regressions", () => {
     expect(fits).toBeTruthy();
   });
 
-  test("skip link is the first keyboard target and becomes visible", async ({ page }) => {
+  test("skip link is the first keyboard target and becomes visible", async ({ page, browserName }) => {
     await page.goto("/");
-    await page.keyboard.press("Tab");
+    // WebKit on macOS uses Option-Tab to include links in keyboard traversal.
+    await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
     const skip = page.locator(".skip-link");
     await expect(skip).toBeFocused();
     await expect(skip).toBeVisible();
@@ -851,4 +858,33 @@ test("JetRhythm header follows the app navigation pattern", async ({ page, brows
   await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(icon).toHaveCSS("width", "31px");
+});
+
+test("Room 36 links, language, film selector and carton viewer", async ({page}) => {
+  for (const [portfolio, home, other] of [["/", "/room36/", "/room36/en/"], ["/en/", "/room36/en/", "/room36/"]]) {
+    await page.goto(portfolio);
+    await page.locator('.project-card-room36 a[href="' + home + '"]').click();
+    await expect(page.locator("h1 img")).toHaveAttribute("alt", "Room 36");
+    await expect(page.locator(".site-language-switch")).toHaveAttribute("href",other);
+    await page.locator(".r-scenes button").last().click();
+    await expect(page.locator(".r-photos img:visible")).toHaveAttribute("src", /baths.webp/);
+    await page.locator(".r-action").click();
+    await page.locator('[data-stock="Tide"]').click();
+    await expect(page.locator(".r-product img:visible")).toHaveAttribute("alt","Tide 100");
+    await page.locator(".r-product").click();
+    const modal = page.getByRole("dialog");
+    await expect(modal).toBeVisible();
+    await expect(modal.locator("h2")).toHaveText("Tide 100");
+    await expect(modal.locator("[data-face]:visible")).toHaveCount(3);
+    const box = modal.locator('[data-face="front"]');
+    const before = await box.getAttribute("style");
+    await modal.locator("[data-turn]").last().click();
+    expect(await box.getAttribute("style")).not.toBe(before);
+    await modal.locator("form button").click();
+    await expect(modal).toBeHidden();
+    await page.locator('footer a[href$="privacy/"]').click();
+    await expect(page.locator(".site-back-button")).toHaveAttribute("href",home);
+    await page.locator(".site-language-switch").click();
+    await expect(page.locator(".site-back-button")).toHaveAttribute("href",other);
+  }
 });
