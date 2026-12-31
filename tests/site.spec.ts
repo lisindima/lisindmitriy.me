@@ -888,3 +888,19 @@ test("Room 36 links, language, film selector and carton viewer", async ({page}) 
     await expect(page.locator(".site-back-button")).toHaveAttribute("href",other);
   }
 });
+
+test("Room 36 snaps from the darkroom to the film shelf and keeps the footer accessible", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/room36/");
+  const height = await page.evaluate(() => window.innerHeight);
+  const film = page.locator("#film");
+  const filmTop = () => film.evaluate(el => Math.round(el.getBoundingClientRect().top));
+  await expect.poll(filmTop).toBe(height);
+  await page.evaluate(() => window.scrollBy(0, window.innerHeight * 0.7));
+  await expect.poll(filmTop).toBe(0);
+  await expect(page.locator(".r-selector")).toBeInViewport({ ratio: 1 });
+  await page.evaluate(() => location.hash = "support");
+  await expect(page.locator("#support")).toBeInViewport({ ratio: 0.95 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator("html")).toHaveCSS("scroll-snap-type", "none");
+});
