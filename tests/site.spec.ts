@@ -889,6 +889,26 @@ test("Room 36 links, language, film selector and carton viewer", async ({page}) 
   }
 });
 
+test("Room 36 shows localized iPhone and iPad screenshots", async ({ page }) => {
+  for (const locale of ["ru", "en"]) {
+    await page.goto(locale === "ru" ? "/room36/" : "/room36/en/");
+    const frames = page.locator(".r-frames img:visible");
+    for (const [label, device] of [["iPhone", "phone"], ["iPad", "pad"], ["iPhone", "phone"]]) {
+      const radio = page.getByRole("radio", { name: label });
+      await radio.check();
+      await expect(radio).toBeChecked();
+      await expect(frames).toHaveCount(3);
+      for (const [i, step] of ["simple", "fixer", "result"].entries()) {
+        const image = frames.nth(i);
+        await expect(image).toHaveAttribute("src", new RegExp(device + "-" + locale + "-" + step));
+        await image.scrollIntoViewIfNeeded();
+        await image.evaluate((img: HTMLImageElement) => img.decode());
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+  }
+});
+
 test("Room 36 snaps from the darkroom to the film shelf and keeps the footer accessible", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/room36/");

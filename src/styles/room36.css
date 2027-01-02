@@ -106,12 +106,27 @@ html.site-app-page.r-landing { scroll-padding-top: 0; }
 .r-stock p { min-height: 3em; margin: 17px auto 0; width: min(100%, 520px); text-wrap: balance; }
 .r-stock b { margin-right: 6px; }
 .r-steps { padding-block: 112px; }
-.r-steps .r-intro { max-width: 34em; margin: 26px 0 66px; color: #c6c3c0; }
+.r-steps .r-intro { max-width: 34em; margin: 26px 0 28px; color: #c6c3c0; }
+.r-devices {
+  display: inline-flex; gap: 4px; padding: 5px; margin-bottom: 48px;
+  background: #232426; border: 1px solid #ffffff24; border-radius: 999px;
+}
+.r-devices label {
+  position: relative; min-width: 100px; line-height: 44px; cursor: pointer;
+  text-align: center; border-radius: inherit; font-weight: 600;
+}
+.r-devices input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.r-devices label:hover { background: #ffffff14; }
+.r-devices label:has(:checked) { background: var(--red); color: var(--ink); }
+.r-devices label:has(:focus-visible) { outline: 2px solid white; outline-offset: 2px; }
 .r-frames { display: grid; grid-template-columns: repeat(3,1fr); gap: 6%; }
 .r-frames img {
   display: block; width: 85%; height: auto; margin: auto auto 35px; border-radius: 14% / 6.5%;
   box-shadow: 0 0 0 5px #090909,0 0 0 7px #454546,0 18px 38px #0006;
 }
+.r-frames img[data-device="pad"] { width: 100%; border-radius: 6% / 4.5%; }
+.r-steps:has([value="pad"]:checked) [data-device="phone"],
+.r-steps:not(:has([value="pad"]:checked)) [data-device="pad"] { display: none; }
 .r-frames h3 { font-size: clamp(23px,2.1vw,36px); letter-spacing: -.03em; }
 .r-frames span { vertical-align: middle; margin-right: 6px; }
 .r-frames p, .r-policy p { color: #c6c3c0; font-size: 18px; margin-top: 12px; }
@@ -163,9 +178,10 @@ html.site-app-page.r-landing { scroll-padding-top: 0; }
   .r-selector button { flex-direction: column; font-size: 14px; min-width: 18%; border-radius: 14px; padding: 10px 5px; }
   .r-stock p { font-size: 15px; }
   .r-steps { padding: 105px 0 70px; }
-  .r-steps .r-intro { margin-bottom: 45px; }
+  .r-steps .r-intro { margin-bottom: 22px; }
   .r-frames { grid-template-columns: 1fr; gap: 54px; }
   .r-frames img { max-width: 264px; width: 74%; }
+  .r-frames img[data-device="pad"] { max-width: 360px; width: 94%; }
   .r-frames article { max-width: 440px; margin: auto; }
   .r36 footer { flex-direction: column; gap: 16px; }
   .r-policy h1 { font-size: 6.7vw; }

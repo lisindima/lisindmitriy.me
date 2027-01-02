@@ -29,9 +29,9 @@ const url = (lang: string) => new URL(route(lang), Astro.site).href;
 const media = "/room36/media/";
 const email = "me@lisindmitriy.ru";
 const privacy = t("Конфиденциальность", "Privacy");
-const title = policy ? privacy + " · Room 36" : t("Room 36 — фотолаборатория для iPhone", "Room 36 — A darkroom for iPhone");
+const title = policy ? privacy + " · Room 36" : t("Room 36 — фотолаборатория для iPhone и iPad", "Room 36 — A darkroom for iPhone and iPad");
 const intro = t("Выберите плёнку, настройте свет и проявите свой снимок в виртуальной фотолаборатории.", "Choose a film, set the light and develop your own photograph in a virtual darkroom.");
-const description = policy ? t("Как Room 36 работает с фотографиями на iPhone.", "How Room 36 handles your photos on iPhone.") : intro;
+const description = policy ? t("Как Room 36 работает с фотографиями на iPhone или iPad.", "How Room 36 handles your photos on iPhone or iPad.") : intro;
 const favicon = await getImage({src: icon, width: 64, format: "png"});
 const lab = t("Лаборатория", "Darkroom");
 const film = t("Плёнки", "Films");
@@ -50,14 +50,19 @@ const scenes = [
   ["baths", t("Стол с реагентами", "Chemical baths")],
   ["sink", t("Промывка", "Wash station")],
 ];
+const screenshots = import.meta.glob<ImageMetadata>("../assets/room36/*.webp", {
+  eager: true,
+  import: "default",
+});
+const devices = [["phone", "iPhone"], ["pad", "iPad"]] as const;
 const steps = [
-  ["edit", t("Экспозиция", "Exposure"), t("Выберите фотографию из медиатеки. Под увеличителем можно осветлить лицо или затемнить небо.", "Pick a photo from your library. Dodge a face or burn in the sky under the enlarger.")],
-  ["bath", t("Проявка", "Development"), t("Опустите бумагу в раствор. Изображение проступит только на мокрой части листа. Дольше держите — темнее отпечаток.", "Dip the paper in developer. The image emerges where the sheet gets wet. Leave it longer for a darker print.")],
-  ["print", t("Отпечаток", "The print"), t("Перенесите лист в фиксаж, промойте и высушите. Сохраните негатив в альбом, чтобы напечатать другую версию.", "Move the sheet to the fixer, wash and hang it to dry. Keep the negative in your album to make another print.")],
+  ["simple", t("Экспозиция", "Exposure"), t("Выберите снимок и настройте свет под увеличителем. Можно осветлить лицо или затемнить небо.", "Choose a photo and adjust the light under the enlarger. Dodge a face or burn in the sky.")],
+  ["fixer", t("Проявка и фиксаж", "Develop and fix"), t("Наблюдайте, как изображение проступает на бумаге. Когда тени станут достаточно глубокими, перенесите лист в фиксаж.", "Watch the image emerge on paper. When the shadows are deep enough, move the sheet into the fixer.")],
+  ["result", t("Отпечаток", "The print"), t("После промывки и сушки сравните отпечаток с оригиналом. Сохраните снимок в «Фото», а рецепт — для следующей печати.", "After washing and drying, compare the print with the original. Save the image to Photos and keep the recipe for your next print.")],
 ];
 const notice = [
   [t("Доступ к фото", "Photo access"), t("В системном окне «Фото» вы выбираете снимки для печати. Для сохранения результата в медиатеку iOS может запросить разрешение на добавление фотографий.", "You select images in the system photo picker. iOS may ask for permission to add a print to your photo library.")],
-  [t("Хранение на устройстве", "On-device storage"), t("Room 36 обрабатывает фотографии на iPhone. Черновики, рецепты и альбом могут содержать исходные снимки и дополнительные кадры. При удалении отпечатка из альбома Room 36 удаляется и связанная с ним копия негатива. Оригинал в «Фото» остаётся.", "Room 36 processes photographs on your iPhone. Drafts, recipes and the album can contain originals and extra exposures. Removing an album print also removes its associated negative copy. The original in Photos stays in place.")],
+  [t("Хранение на устройстве", "On-device storage"), t("Room 36 обрабатывает фотографии на iPhone или iPad. Черновики, рецепты и альбом могут содержать исходные снимки и дополнительные кадры. При удалении отпечатка из альбома Room 36 удаляется и связанная с ним копия негатива. Оригинал в «Фото» остаётся.", "Room 36 processes photographs on your iPhone or iPad. Drafts, recipes and the album can contain originals and extra exposures. Removing an album print also removes its associated negative copy. The original in Photos stays in place.")],
   [t("Экспорт", "Sharing"), t("При экспорте вы выбираете приложение или получателя. Сохранённые в других приложениях копии управляются отдельно.", "You choose where to send an export. Copies stored in other apps are managed separately.")],
 ];
 ---
@@ -97,7 +102,7 @@ const notice = [
             </div>
             <div class="r-shell r-grid">
               <div class="r-copy">
-                <p class="r-meta"><i></i>{t("В разработке","In development")} &nbsp; / &nbsp; iPhone</p>
+                <p class="r-meta"><i></i>{t("В разработке","In development")} &nbsp; / &nbsp; iPhone + iPad</p>
                 <h1><img src={media+"logo-light.webp"} alt="Room 36" /></h1>
                 <p class="r-intro">
                   {t("35 миллиметров. 36 кадров.", "35 mm. 36 exposures.")}<br />
@@ -157,10 +162,21 @@ const notice = [
           <section id="process" class="r-shell r-steps">
             <h2>{t("От негатива до отпечатка", "From negative to print")}</h2>
             <p class="r-intro">{t("С гидом вы настраиваете снимок, а лаборатория сама переносит бумагу между кюветами. Вручную вы решаете, когда достать лист.", "In guided mode, adjust the image and watch the lab move the paper between trays. In manual mode, you decide when to lift it out.")}</p>
+            <div class="r-devices" role="group" aria-label={t("Устройство", "Device")}>
+              {devices.map(([key, name]) =>
+                <label>
+                  <input type="radio" name="room-device" value={key} checked={key === "phone"} />
+                  {name}
+                </label>)}
+            </div>
             <div class="r-frames">
               {steps.map(([src,heading,text],i) =>
                 <article>
-                  <img loading="lazy" width="660" height="1434" src={media+src+".webp"} alt={heading+" · Room 36"} />
+                  {devices.map(([key, name]) => {
+                    const shot = screenshots[`../assets/room36/${key}-${locale}-${src}.webp`];
+                    return <img data-device={key} loading="lazy" width={shot.width} height={shot.height}
+                      src={shot.src} alt={heading + " · Room 36 · " + name} />;
+                  })}
                   <h3><span>0{i+1}</span> {heading}</h3>
                   <p>{text}</p>
                 </article>)}
